@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIB116: مهارات البحث والتحليل | جامعة العلمين الدولية (AIU)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        emerald: {
+                            600: '#0D9488',
+                            500: '#10B981',
+                            50: '#ECFDF5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F1F5F9;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .en-term {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+        }
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D9488;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F766E;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-900 text-white shadow-xl border-b-4 border-teal-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Course & University Info -->
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-teal-500/20 text-teal-300 border border-teal-500/40 px-3 py-1 rounded-full text-xs font-bold tracking-wide">
+                            جامعة العلمين الدولية • <span class="en-term">AIU</span>
+                        </span>
+                        <span class="bg-slate-700/70 text-slate-200 px-3 py-1 rounded-full text-xs font-semibold en-term">
+                            Course Code: LIB116
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight pt-1">
+                        مهارات البحث والتحليل
+                        <span class="block sm:inline text-teal-400 text-lg sm:text-2xl font-bold mt-1 sm:mt-0 sm:mr-2 en-term">
+                            Research & Analysis Skills
+                        </span>
+                    </h1>
+                    <p class="text-slate-300 text-sm">
+                        دليل المراجعة الشامل والاختبارات التفاعلية (المحاضرات 1 – 10)
+                    </p>
+                </div>
+
+                <!-- Final Exam Info & Countdown Badge -->
+                <div class="bg-slate-800/90 border border-teal-500/40 rounded-2xl p-4 shadow-inner flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="bg-teal-500/20 p-3 rounded-xl text-teal-400 shrink-0">
+                        <i class="fa-solid fa-calendar-check text-2xl"></i>
+                    </div>
+                    <div class="space-y-1 text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-teal-300">الامتحان النهائي (<span class="en-term">Final Exam</span>)</span>
+                            <span class="bg-emerald-500 text-navy-900 font-extrabold text-xs px-2 py-0.5 rounded-full">40 درجة</span>
+                        </div>
+                        <p class="text-slate-200 font-medium">
+                            السبت 19 ديسمبر 2026 • الساعة 11:15 صباحاً (90 دقيقة)
+                        </p>
+                        <div id="exam-countdown" class="text-xs text-amber-300 font-semibold flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>جاري حساب الوقت المتبقي...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="mt-6 flex flex-wrap gap-2 border-t border-slate-700/80 pt-4" aria-label="Main Navigation">
+                <button onclick="switchTab('study')" id="tab-study" class="tab-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all bg-teal-600 text-white shadow-lg shadow-teal-900/50">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>ملخص المحاضرات (1–10)</span>
+                </button>
+                <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>بطاقات المراجعة السريعة</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>بنك الأسئلة التفاعلي (30 سؤال)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== TAB 1: STUDY GUIDE ==================== -->
+        <section id="section-study" class="space-y-6">
+            <!-- Search & Filter Controls -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400"></i>
+                    <input type="text" id="study-search" oninput="filterStudyContent()" placeholder="ابحث عن مصطلح بالعربية أو الإنجليزية (مثل: Plagiarism, EKB)..." class="w-full pr-10 pl-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                </div>
+                <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center md:justify-end">
+                    <button onclick="filterModule('all')" class="mod-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">الكل (1-10)</button>
+                    <button onclick="filterModule('mod1')" class="mod-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">محاضرات 1-2</button>
+                    <button onclick="filterModule('mod2')" class="mod-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">محاضرات 3-4</button>
+                    <button onclick="filterModule('mod3')" class="mod-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">محاضرات 5-6</button>
+                    <button onclick="filterModule('mod4')" class="mod-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">محاضرات 7-8</button>
+                    <button onclick="filterModule('mod5')" class="mod-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">محاضرات 9-10</button>
+                </div>
+            </div>
+
+            <!-- Modules Container -->
+            <div id="study-modules-container" class="space-y-6">
+                <!-- Populated dynamically via JS for clean bilingual structure and fast search -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="study-empty-state" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                <p class="text-slate-600 font-bold">لا توجد نتائج مطابقة لبحثك.</p>
+                <button onclick="resetStudyFilters()" class="mt-3 text-teal-600 font-bold text-sm hover:underline">إعادة ضبط البحث</button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: FLASHCARDS ==================== -->
+        <section id="section-flashcards" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-navy-900">بطاقات المصطلحات والمفاهيم (<span class="en-term">Flashcards</span>)</h2>
+                        <p class="text-xs text-slate-500">اضغط على البطاقة لقلبها وعرض التعريف والشرح</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="fc-counter" class="bg-teal-50 text-teal-700 border border-teal-200 font-bold text-xs px-3 py-1.5 rounded-full">
+                            1 / 25
+                        </span>
+                        <button onclick="shuffleFlashcards()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition" title="خلط البطاقات">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>خلط عشوائي</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Flashcard Flip Area -->
+                <div class="my-6 perspective-1000">
+                    <div id="flashcard-inner" onclick="flipFlashcard()" class="relative w-full h-72 sm:h-80 cursor-pointer transform-style-3d">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-lg border-2 border-teal-500/30">
+                            <span id="fc-badge" class="absolute top-4 right-4 bg-teal-500/20 text-teal-300 text-xs font-bold px-3 py-1 rounded-full">
+                                المحاضرة 1
+                            </span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wider mb-2">المصطلح / المفهوم</span>
+                            <h3 id="fc-front-en" class="text-2xl sm:text-3xl font-bold text-teal-300 mb-2 en-term">Search Process</h3>
+                            <p id="fc-front-ar" class="text-lg sm:text-xl font-bold text-white">عملية البحث</p>
+                            <div class="absolute bottom-4 text-xs text-slate-400 flex items-center gap-1">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>اضغط لعرض الإجابة</span>
+                            </div>
+                        </div>
+
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-50 text-navy-900 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-lg border-2 border-teal-500">
+                            <span class="text-xs font-bold text-teal-600 mb-2">التعريف والشرح</span>
+                            <p id="fc-back-ar" class="text-base sm:text-lg font-bold text-navy-900 leading-relaxed mb-3">
+                                تبدأ بتحديد سؤال أو موضوع واضح واختيار الأدوات المناسبة لاسترجاع إجابات أو حقائق موجودة مسبقاً بسرعة.
+                            </p>
+                            <p id="fc-back-en" class="text-xs sm:text-sm text-slate-600 bg-white p-3 rounded-xl border border-slate-200 en-term">
+                                Starts by defining a clear question or topic and selecting appropriate tools to retrieve existing, known answers quickly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-between gap-4 pt-2">
+                    <button onclick="prevFlashcard()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button onclick="flipFlashcard()" class="bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 font-bold py-3 px-5 rounded-xl transition">
+                        اقلب البطاقة
+                    </button>
+                    <button onclick="nextFlashcard()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>التالي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: INTERACTIVE QUIZ ==================== -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <!-- Quiz Setup Panel -->
+            <div id="quiz-setup" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <div class="text-center space-y-2 mb-6">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 mb-2">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-navy-900">اختبار المحاكاة التفاعلي (<span class="en-term">LIB116 Practice Quiz</span>)</h2>
+                    <p class="text-sm text-slate-600">اختبر فهمك لجميع محاضرات المقرر مع تصحيح فوري وشرح مفصل لكل سؤال</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">اختر نطاق المحاضرات:</label>
+                        <select id="quiz-topic-select" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-teal-500">
+                            <option value="all">جميع المحاضرات (1 – 10) شامل</option>
+                            <option value="1-2">المحاضرتان 1 و 2 (مفاهيم البحث والفجوات)</option>
+                            <option value="3-4">المحاضرتان 3 و 4 (المشكلات ومصادر المعرفة)</option>
+                            <option value="5-6">المحاضرتان 5 و 6 (البحث الإلكتروني وهيكل الورقة)</option>
+                            <option value="7-8">المحاضرتان 7 و 8 (النزاهة، التوثيق والذكاء الاصطناعي)</option>
+                            <option value="9-10">المحاضرتان 9 و 10 (التصميم التجريبي والنشر العلمي)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">عدد الأسئلة:</label>
+                        <select id="quiz-count-select" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-teal-500">
+                            <option value="10">10 أسئلة (مراجعة سريعة)</option>
+                            <option value="20">20 سؤالاً (اختبار متوسط)</option>
+                            <option value="30" selected>30 سؤالاً (بنك الأسئلة الكامل)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-teal-600/20 transition flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-play"></i>
+                    <span>ابدأ الاختبار الآن</span>
+                </button>
+            </div>
+
+            <!-- Active Quiz Panel -->
+            <div id="quiz-active" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <!-- Progress Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
+                    <div class="flex items-center gap-2">
+                        <span id="q-progress-badge" class="bg-navy-900 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                            سؤال 1 من 30
+                        </span>
+                        <span id="q-lecture-badge" class="bg-teal-50 text-teal-700 border border-teal-200 text-xs font-bold px-3 py-1.5 rounded-full">
+                            المحاضرة 1
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-bold">
+                        <span class="text-emerald-600"><i class="fa-solid fa-check-circle"></i> <span id="q-score-correct">0</span></span>
+                        <span class="text-rose-600"><i class="fa-solid fa-times-circle"></i> <span id="q-score-wrong">0</span></span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-6">
+                    <div id="q-progress-bar" class="bg-teal-500 h-full transition-all duration-300" style="width: 3%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="mb-6 space-y-2">
+                    <h3 id="q-text-ar" class="text-lg sm:text-xl font-extrabold text-navy-900 leading-relaxed"></h3>
+                    <p id="q-text-en" class="text-sm sm:text-base font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 en-term w-full"></p>
+                </div>
+
+                <!-- Options Container -->
+                <div id="q-options" class="space-y-3 mb-6"></div>
+
+                <!-- Instant Explanation Box -->
+                <div id="q-explanation" class="hidden rounded-xl p-4 mb-6 border text-sm leading-relaxed"></div>
+
+                <!-- Next Question Button -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="resetQuizToSetup()" class="text-slate-500 hover:text-slate-700 text-xs font-bold">
+                        <i class="fa-solid fa-rotate-right ml-1"></i> إنهاء والعودة للإعدادات
+                    </button>
+                    <button id="q-next-btn" onclick="nextQuestion()" class="hidden bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 px-6 rounded-xl transition flex items-center gap-2">
+                        <span>السؤال التالي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Panel -->
+            <div id="quiz-results" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-3xl mx-auto text-center space-y-6">
+                <div id="result-icon" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 text-4xl">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-navy-900">اكتمل الاختبار!</h2>
+                    <p id="result-message" class="text-slate-600 mt-1 font-medium"></p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div id="res-percentage" class="text-2xl font-extrabold text-teal-600">0%</div>
+                        <div class="text-xs text-slate-500 font-bold mt-1">النسبة المئوية</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                        <div id="res-correct" class="text-2xl font-extrabold text-emerald-600">0</div>
+                        <div class="text-xs text-emerald-700 font-bold mt-1">إجابات صحيحة</div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200">
+                        <div id="res-wrong" class="text-2xl font-extrabold text-rose-600">0</div>
+                        <div class="text-xs text-rose-700 font-bold mt-1">إجابات خاطئة</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-4">
+                    <button id="retry-missed-btn" onclick="retryMissedQuestions()" class="hidden bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-redo"></i>
+                        <span>إعادة الأسئلة الخاطئة فقط</span>
+                    </button>
+                    <button onclick="resetQuizToSetup()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>اختبار جديد</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+            <p>مقرر مهارات البحث والتحليل (<span class="en-term text-slate-300">LIB116</span>) • جامعة العلمين الدولية (<span class="en-term text-slate-300">AIU</span>)</p>
+            <p>إعداد المحتوى العلمي: د. إيمان حسن نور • تصميم تفاعلي للمراجعة النهائية</p>
+        </div>
+    </footer>
+
+    <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+    <script>
+        // 1. STUDY GUIDE MODULES DATA (Lectures 1 to 10)
+        const studyModules = [
+            {
+                id: 'mod1',
+                badge: 'المحاضرتان 1 و 2',
+                titleAr: 'أساسيات البحث، الاستقصاء، والفجوات البحثية',
+                titleEn: 'Research Fundamentals, Inquiry & Research Gaps',
+                cards: [
+                    {
+                        headingAr: 'عملية البحث مقابل الاستقصاء البحثي (المحاضرة 1)',
+                        headingEn: 'Search Process vs. Research (Inquiry)',
+                        items: [
+                            {
+                                termAr: 'عملية البحث',
+                                termEn: 'Search Process',
+                                descAr: 'تبدأ بتحديد سؤال أو موضوع واضح واختيار الأدوات المناسبة لاسترجاع إجابات أو حقائق موجودة مسبقاً بسرعة.',
+                                descEn: 'Starts by defining a clear question or topic and selecting appropriate tools to retrieve existing, known answers quickly.'
+                            },
+                            {
+                                termAr: 'الاستقصاء البحثي',
+                                termEn: 'Research (Inquiry)',
+                                descAr: 'ينطلق من تساؤل يعتمد على الدراسات أو التجارب أو البيانات أو المقابلات والاستبيانات، ثم التوليف والتحليل (Synthesis & Analysis) للوصول إلى رؤى جديدة، استنتاجات، نظريات، وأسئلة إضافية.',
+                                descEn: 'Starts from an inquiry using studies, experiments, data sets, or interviews/surveys, followed by Synthesis & Analysis to produce new insights, conclusions, theories, and further questions.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'مفاهيم البحث وأغراضه ونطاقه (المحاضرة 2)',
+                        headingEn: 'Research Concepts, Purpose & Scope',
+                        items: [
+                            {
+                                termAr: 'تعريف البحث العلمي',
+                                termEn: 'Research Definition',
+                                descAr: 'عملية منهجية (Systematic process) لجمع البيانات والمعلومات وتحليلها وتفسيرها للإجابة عن الأسئلة، أو حل المشكلات، أو توليد معرفة جديدة.',
+                                descEn: 'A systematic process of collecting, analyzing, and interpreting information (data) to answer questions, solve problems, or generate new knowledge.'
+                            },
+                            {
+                                termAr: 'أغراض البحث',
+                                termEn: 'Purpose of Research',
+                                descAr: 'توسيع المعرفة القائمة، إيجاد حلول للمشكلات البحثية، دعم صنع القرار والسياسات (Policy)، وسد الفجوات البحثية (Fill research gaps).',
+                                descEn: 'Expand existing knowledge, find solutions for research problems, inform decision-making and policy, and fill research gaps.'
+                            },
+                            {
+                                termAr: 'البحث الأساسي مقابل البحث التطبيقي',
+                                termEn: 'Basic vs. Applied Research (Scope)',
+                                descAr: '• البحث الأساسي (Basic Research): يهدف إلى تطوير وتوسيع المعرفة النظرية دون تطبيق عملي فوري.\n• البحث التطبيقي (Applied Research): يهدف إلى معالجة قضايا ومشكلات عملية ومحددة في الواقع.',
+                                descEn: 'Basic Research advances/expands knowledge without immediate practical application. Applied Research addresses specific, practical issues/problems.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'مصادر الفجوات البحثية الثلاثة والاتجاهات الحديثة (المحاضرة 2)',
+                        headingEn: 'Three Sources of Research Gaps & Current Trends',
+                        items: [
+                            {
+                                termAr: '1. فجوات مبنية على الأدبيات السابقة',
+                                termEn: 'Literature-Based Gaps',
+                                descAr: 'تحديد النقص أو الجوانب غير المدروسة في الدراسات والأبحاث المنشورة سابقاً.',
+                                descEn: 'Identifying missing areas in published studies.'
+                            },
+                            {
+                                termAr: '2. البحث عن الفجوات بالذكاء الاصطناعي',
+                                termEn: 'AI-Based Gap Search',
+                                descAr: 'استكشاف الفرص والفجوات البحثية وتحليل الأدبيات باستخدام أدوات الذكاء الاصطناعي الحديثة.',
+                                descEn: 'Discovering research gaps using AI tools.'
+                            },
+                            {
+                                termAr: '3. التحديات الواقعية',
+                                termEn: 'Real-World Challenges',
+                                descAr: 'تشمل الأولويات العالمية مثل أهداف التنمية المستدامة للأمم المتحدة (UN SDGs)، والأولويات الوطنية مثل رؤية مصر 2030 (Egypt Vision 2030) والاحتياجات المجتمعية.',
+                                descEn: 'Includes Global Priorities (UN Sustainable Development Goals - SDGs) and National Priorities (Egypt Vision 2030 and societal needs).'
+                            },
+                            {
+                                termAr: 'الاتجاهات البحثية العلمية الحديثة',
+                                termEn: 'Current Science Research Trends',
+                                descAr: 'الذكاء الاصطناعي واكتشاف الأدوية (AI & Drug Discovery)، العلوم الحياتية والصحية المتقدمة (Next-Gen Life Sciences)، علوم وهندسة المواد (Materials Science & Engineering)، واستكشاف الأرض والفضاء (Earth & Space Exploration).',
+                                descEn: 'AI & Drug Discovery, Next-Gen Life Sciences, Materials Science & Engineering, and Earth & Space Exploration.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mod2',
+                badge: 'المحاضرتان 3 و 4',
+                titleAr: 'المشكلات القابلة للبحث، المنشورات، ومصادر المعرفة',
+                titleEn: 'Researchable Problems, Publications & Knowledge Sources',
+                cards: [
+                    {
+                        headingAr: 'المعايير الستة لإيجاد المشكلات القابلة للبحث (المحاضرة 3)',
+                        headingEn: '6 Criteria for Finding Researchable Problems',
+                        items: [
+                            {
+                                termAr: '1. مدعومة بالأدبيات',
+                                termEn: 'Supported by Literature',
+                                descAr: 'مبنية على أبحاث حديثة محكمة (Peer-reviewed) ومعرفة علمية مقبولة.',
+                                descEn: 'Based on recent peer-reviewed research and accepted scientific knowledge.'
+                            },
+                            {
+                                termAr: '2. ذات أهمية',
+                                termEn: 'Significant',
+                                descAr: 'تقدم إسهاماً ذا قيمة، إما عملياً (تطبيقات) أو مفاهيمياً (سد فجوات معرفية).',
+                                descEn: 'Should contribute meaningfully, either practically (applications) or conceptually (filling knowledge gaps).'
+                            },
+                            {
+                                termAr: '3. مواكبة للوقت',
+                                termEn: 'Timely',
+                                descAr: 'تتوافق مع الاحتياجات الحالية والتطورات الحديثة في المجال.',
+                                descEn: 'Must align with current needs and recent developments in the field.'
+                            },
+                            {
+                                termAr: '4. أصيلة / جديدة',
+                                termEn: 'Novel',
+                                descAr: 'تقدم فكرة أو منظوراً أو منهجية جديدة، أو تُطبق معرفة قائمة في سياق جديد.',
+                                descEn: 'Offers a new idea, perspective, method, or applies existing knowledge in a new context.'
+                            },
+                            {
+                                termAr: '5. محددة وواضحة',
+                                termEn: 'Specific and Clear',
+                                descAr: 'معرّفة بدقة وتركيز، مما يجعل أهداف البحث ومنهجيته وتصميمه سهلة الفهم.',
+                                descEn: 'Clearly defined and focused, making the research objectives, methods, and design easy to understand.'
+                            },
+                            {
+                                termAr: '6. قابلة للبحث',
+                                termEn: 'Researchable',
+                                descAr: 'يمكن دراستها واستقصاؤها بواقعية باستخدام المناهج والموارد والوقت المتاح.',
+                                descEn: 'Can be realistically investigated using available methods, resources, and time.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'أنواع المنشورات البحثية الستة (المحاضرتان 3 و 4)',
+                        headingEn: 'Types of Research Publications',
+                        items: [
+                            {
+                                termAr: '1. مقالات الدوريات العلمية',
+                                termEn: 'Journal Articles',
+                                descAr: '• مقال أصلي بحثي (Original/Research Article): يعرض نتائج جديدة ناتجة عن تجارب.\n• مقالات المراجعة (Review Articles): تُلخّص وتُحلّل الأبحاث القائمة.\n• مراسلات قصيرة (Short Communications / Letters): تقارير موجزة لنتائج جديدة أو بيانات أولية.\n• تقارير الحالات (Case Reports): تقارير مفصلة لحالات فردية أو فريدة (شائعة في الطب).',
+                                descEn: 'Original/Research Article, Review Articles, Short Communications/Letters, and Case Reports.'
+                            },
+                            {
+                                termAr: '2. الكتب وفصول الكتب',
+                                termEn: 'Books & Book Chapters',
+                                descAr: '• الكتب (Books): مراجع أساسية تُقدّم فهماً متعمقاً لمجال دراسي (مثل Textbooks و Handbooks).\n• فصل الكتاب (Book Chapter): يتناول جانباً محدداً من الموضوع الرئيسي للكتاب ويكتبه متخصصون.',
+                                descEn: 'Books offer in-depth understanding (textbooks, handbooks); Book Chapters address a specific aspect.'
+                            },
+                            {
+                                termAr: '3. منشورات المؤتمرات',
+                                termEn: 'Conference Publications',
+                                descAr: '• وقائع المؤتمرات (Conference Proceedings): أوراق كاملة أو ملخصات لأبحاث ناشئة تُعرض في المؤتمرات.\n• الملخصات (Abstracts): ملخصات قصيرة للعروض التقديمية أو الملصقات العلمية (Posters).',
+                                descEn: 'Conference Proceedings (emerging research) and Abstracts (short summaries of presentations/posters).'
+                            },
+                            {
+                                termAr: '4. الرسائل والأطروحات الجامعية',
+                                termEn: 'Theses & Dissertations',
+                                descAr: '• الرسالة (Thesis): وثيقة بحثية تُقدّم لنيل درجة البكالوريوس أو الماجستير.\n• أطروحة الدكتوراه (Doctoral Dissertation): أعلى مستوى من البحث الأكاديمي لنيل درجة الدكتوراه (Ph.D.) وتُقدّم إسهامات أصيلة.',
+                                descEn: 'Thesis (Bachelor’s/Master’s level) vs. Doctoral Dissertation (Ph.D. level with original contributions).'
+                            },
+                            {
+                                termAr: '5. براءات الاختراع و 6. التقارير الفنية',
+                                termEn: 'Patents & Technical Reports',
+                                descAr: '• براءات الاختراع (Patents): وثائق قانونية تصف الاختراعات أو العمليات لتوفير معرفة تقنية.\n• التقارير والوثائق الفنية (Reports & Technical Documents): سجلات رسمية قائمة على الأدلة لدعم اتخاذ القرار (مثل UN, FAO, WHO, UNESCO).',
+                                descEn: 'Patents (legal documents describing inventions) & Reports (formal evidence-based records by UN, WHO, etc.).'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'أنواع مصادر المعرفة الثلاثة (المحاضرة 4)',
+                        headingEn: 'Types of Knowledge Sources',
+                        items: [
+                            {
+                                termAr: 'المصادر الأولية',
+                                termEn: 'Primary Sources',
+                                descAr: 'تقدم أدلة ومعلومات أصيلة ومباشرة (Firsthand evidence). أمثلة: المقالات البحثية الأصلية، الصور الفوتوغرافية، الرسائل الجامعية، التقارير الحكومية، المقابلات، ووقائع المؤتمرات.',
+                                descEn: 'Provide original (firsthand) evidence. Examples: Research articles, photographs, theses, government reports, interviews, conference proceedings.'
+                            },
+                            {
+                                termAr: 'المصادر الثانوية',
+                                termEn: 'Secondary Sources',
+                                descAr: 'تفسر أو تُحلّل أو تشرح المصادر الأولية. أمثلة: الكتب الدراسية (Textbooks)، فصول الكتب، ومقالات المراجعة (Review Articles).',
+                                descEn: 'Interpret, analyze, or explain primary sources. Examples: Textbooks, book chapters, review articles.'
+                            },
+                            {
+                                termAr: 'المصادر الثالثية',
+                                termEn: 'Tertiary Sources',
+                                descAr: 'تجمع أو تُنظم أو تُلخّص المعلومات من المصادر الأولية والثانوية. أمثلة: الأطالس، الأدلة الإرشادية (Manuals)، القواميس، الموسوعات (Encyclopedias)، وقواعد البيانات.',
+                                descEn: 'Compile, organize, or summarize info from primary/secondary sources. Examples: Atlases, manuals, dictionaries, encyclopedias, databases.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mod3',
+                badge: 'المحاضرتان 5 و 6',
+                titleAr: 'استراتيجيات البحث الرقمي، التقييم النقدي، وهيكل الورقة البحثية',
+                titleEn: 'Search Strategies, Critical Appraisal & Paper Structure',
+                cards: [
+                    {
+                        headingAr: 'الويب السطحي والعميق وتصفية النتائج (المحاضرة 5)',
+                        headingEn: 'Surface Web, Deep Web & Database Filtering',
+                        items: [
+                            {
+                                termAr: 'الويب السطحي',
+                                termEn: 'Surface Web',
+                                descAr: 'جزء الإنترنت المفهرس بواسطة محركات البحث التقليدية (Google, Bing, Yahoo). يضم صفحات عامة، مدونات، ومواقع مؤسسية (مثل ويكيبيديا)، وهو مثالي للمعلومات العامة.',
+                                descEn: 'Indexed by standard search engines (Google, Bing). Public webpages, blogs, Wikipedia; ideal for general background info.'
+                            },
+                            {
+                                termAr: 'الويب العميق',
+                                termEn: 'Deep Web',
+                                descAr: 'غير مفهرس بمحركات البحث التقليدية؛ يُوصل إليه عبر قواعد البيانات وأنظمة المكتبات ويتطلب وصولاً مؤسسياً (مثل EKB, Scopus, Web of Science, ScienceDirect, JSTOR, PubMed).',
+                                descEn: 'Not indexed by traditional search engines; accessed via databases/library systems (EKB, Scopus, Web of Science, PubMed).'
+                            },
+                            {
+                                termAr: 'تصفية نتائج قواعد البيانات',
+                                termEn: 'Database Filtering',
+                                descAr: 'تُستخدم لتضييق نطاق البحث عبر: المجال الموضوعي (Subject area)، النطاق الزمني (آخر 5-10 سنوات)، نوع الوثيقة (مقال، رسالة، مراجعة)، واللغة (عادةً الإنجليزية).',
+                                descEn: 'Narrow results by Subject area, Date range (recent 5-10 years), Document type, and Language (typically English).'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'معاملات البحث المنطقية وبنك المعرفة المصري (المحاضرة 5)',
+                        headingEn: 'Boolean Operators & Egyptian Knowledge Bank (EKB)',
+                        items: [
+                            {
+                                termAr: 'معاملات البحث المنطقية',
+                                termEn: 'Boolean Operators & Search Tools',
+                                descAr: '• AND: يشمل جميع الكلمات المحددة معاً (تُكتب بأحرف كبيرة دائماً).\n• OR: يشمل أياً من الكلمات المحددة لتوسيع النتائج.\n• NOT / (-): يستبعد الكلمات غير المرغوبة (مثل: environment NOT pollution).\n• البتر (Truncation *): يجد جميع مشتقات الكلمة (مثل: environ*).\n• البحث بالعبارة (" "): لاسترجاع العبارة المطابقة تماماً (مثل: "green chemistry").',
+                                descEn: 'AND (all terms, UPPERCASE), OR (any term), NOT/(-) (excludes), Truncation (*) (word variants), Phrase (" ") (exact match).'
+                            },
+                            {
+                                termAr: 'بنك المعرفة المصري',
+                                termEn: 'Egyptian Knowledge Bank (EKB)',
+                                descAr: 'مستودع رقمي للمعلومات المنظمة يوفّر وصولاً مجانياً وموثوقاً (محكماً) لدور نشر عالمية مثل Springer Nature, IEEE, ScienceDirect, Wiley, JSTOR في 10 مجالات علمية وإنسانية.',
+                                descEn: 'Digital repository providing free access to peer-reviewed publishers (Springer Nature, IEEE, Wiley, JSTOR) across 10 disciplines.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'التقييم النقدي وهيكل الورقة البحثية (المحاضرة 6)',
+                        headingEn: 'Critical Appraisal & Research Paper Structure',
+                        items: [
+                            {
+                                termAr: 'التقييم النقدي',
+                                termEn: 'Critical Appraisal (e.g., CASP checklist)',
+                                descAr: 'التقييم المنظم للدراسات لتحديد جودتها ومصداقيتها بفحص 8 عناصر: (1) سؤال البحث، (2) تصميم الدراسة، (3) العينة وجمع البيانات، (4) تحليل البيانات، (5) النتائج وتفسيرها، (6) التحيز (Bias)، (7) قوة الحجج، (8) صلاحية الاستنتاجات. ومن أدواته قائمة CASP.',
+                                descEn: 'Structured evaluation of studies examining 8 elements (question, design, sampling, analysis, results, bias, arguments, validity) using tools like CASP.'
+                            },
+                            {
+                                termAr: 'البيانات الافتتاحية للورقة البحثية',
+                                termEn: 'Front Matter (Title, Authors, Abstract, Keywords)',
+                                descAr: '• العنوان (Title): موجز ووصفي.\n• المؤلفون والانتماءات: يُرتبون حسب المساهمة، ويُميّز المؤلف المراسل (Corresponding author) بعلامة (*).\n• الملخص (Abstract): موجز للأهداف والمنهجية والنتائج والاستنتاجات (يُكتب بعد إتمام البحث).\n• الكلمات المفتاحية (Keywords): من 5 إلى 10 كلمات محددة للفهرسة.',
+                                descEn: 'Title, Authors (Corresponding marked with *), Abstract (written last; optional Graphical abstract), Keywords (5-10 terms).'
+                            },
+                            {
+                                termAr: 'الأقسام الأساسية والختامية',
+                                termEn: 'Core & Back Matter (IMRaD + Back Matter)',
+                                descAr: '• المقدمة (Introduction): الخلفية، مشكلة البحث، الأهمية، ومراجعة الأدبيات.\n• المنهجية (Methods): التصميم التجريبي بالتفصيل لضمان إمكانية التكرار (Reproducibility).\n• النتائج (Results): عرض النتائج بالجداول والأشكال ووصفها دون تفسير.\n• المناقشة (Discussion): تفسير النتائج ومقارنتها بالدراسات السابقة.\n• الخاتمة والمراجع (Conclusion & Back Matter): المراجع، تضارب المصالح (Conflict of Interest)، والشكر والتمويل.',
+                                descEn: 'Introduction, Methods (for reproducibility), Results (description only, no interpretation), Discussion (interprets/compares), Conclusion & Back Matter.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mod4',
+                badge: 'المحاضرتان 7 و 8',
+                titleAr: 'نزاهة البحث، الانتحال الأكاديمي، التوثيق، والذكاء الاصطناعي',
+                titleEn: 'Research Integrity, Plagiarism, Citations & AI Tools',
+                cards: [
+                    {
+                        headingAr: 'المبادئ الستة لنزاهة البحث العلمي والموافقة الأخلاقية (المحاضرة 7)',
+                        headingEn: 'Six Principles of Research Integrity & Ethical Approval',
+                        items: [
+                            {
+                                termAr: '1. الأمانة وسوء السلوك البحثي',
+                                termEn: 'Honesty & Research Misconduct (FFP)',
+                                descAr: 'الأمانة في جمع وتحليل البيانات وتجنب أشكال سوء السلوك الثلاثة:\n• التلفيق (Fabrication): اختلاق بيانات أو نتائج غير حقيقية.\n• التزوير (Falsification): التلاعب بالبيانات أو العمليات البحثية أو الصور.\n• الانتحال (Plagiarism): استخدام أعمال الآخرين دون الإشارة إليهم.',
+                                descEn: 'Honesty avoids Misconduct: Fabrication (making up data), Falsification (manipulating data/images), and Plagiarism.'
+                            },
+                            {
+                                termAr: 'باقي المبادئ الخمسة للنزاهة',
+                                termEn: 'Accountability, Respect, Management, COI, AI Disclosure',
+                                descAr: '2. المساءلة (Accountability): تحمل المسؤولية والحفاظ على البيئة.\n3. الاحترام والإنصاف (Respect & Fairness): منح التقدير العادل وإدراج الباحث المبتدئ كمؤلف مشارك إذا ساهم بفاعلية.\n4. الإدارة الجيدة (Good Management): حسن إدارة الموارد والتمويل.\n5. إدارة تضارب المصالح (Conflicts of Interest): الإفصاح عن أي مصالح قد تؤثر على الحيادية.\n6. الشفافية في استخدام الذكاء الاصطناعي (AI Disclosure): الإفصاح عن استخدامه مع عدم إدراجه كمؤلف لعدم أهليته القانونية والأخلاقية.',
+                                descEn: 'Accountability, Respect & Fairness, Good Management, Managing Conflicts of Interest, and AI Disclosure (AI cannot be an author).'
+                            },
+                            {
+                                termAr: 'الموافقة الأخلاقية',
+                                termEn: 'Ethical Approval',
+                                descAr: 'إذن رسمي من لجنة الأخلاقيات المؤسسية (Institutional Ethics Committee) قبل بدء الدراسة؛ إلزامي في الأبحاث التي تشمل البشر (استبيانات، مقابلات، بيانات شخصية)، الإجراءات السريرية، والتجارب على الحيوانات والنباتات.',
+                                descEn: 'Formal permission from Institutional Ethics Committee; mandatory for human participants, clinical procedures, and animal/plant experiments.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'الانتحال الأكاديمي وإعادة الصياغة (المحاضرة 7)',
+                        headingEn: 'Plagiarism, Similarity Limit & Paraphrasing',
+                        items: [
+                            {
+                                termAr: 'الانتحال ونسبة التشابه المقبولة',
+                                termEn: 'Plagiarism & Acceptable Similarity (<20%)',
+                                descAr: 'تقديم عمل الآخرين كأنه ملكك (بقصد أو بدون قصد)، ويشمل الانتحال الذاتي (Self-plagiarism). تشترط الجامعات نسبة تشابه أقل من 20% شريطة أن يكون التشابه لمراجع موثقة أو مصطلحات قياسية. لا نحتاج مراجع للحقائق العامة (Common knowledge) أو أفكارنا ونتائجنا.',
+                                descEn: 'Includes Self-plagiarism. Acceptable similarity limit is <20% (properly cited). Common knowledge and your own results need no citation.'
+                            },
+                            {
+                                termAr: 'إعادة الصياغة وبرامج الفحص',
+                                termEn: 'Paraphrasing (4 Steps) & Checkers',
+                                descAr: 'خطوات إعادة الصياغة: (1) قراءة وفهم النص، (2) الكتابة بأسلوبك دون النظر للنص، (3) المقارنة للتأكد من المعنى، (4) توثيق المصدر. برامج الفحص: Turnitin, iThenticate, Plagiarism Checker X, QuillBot, Grammarly, Paperpal.',
+                                descEn: '4 steps: Read & understand, write without looking, compare meaning, cite source. Tools: Turnitin, iThenticate, QuillBot, etc.'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'التوثيق، تطبيقات الذكاء الاصطناعي، وكتابة الأوامر (المحاضرة 8)',
+                        headingEn: 'Citations, AI Applications & Prompt Engineering',
+                        items: [
+                            {
+                                termAr: 'قواعد التوثيق في المتن وبرامج الإدارة',
+                                termEn: 'In-text Citation Rules & Managers',
+                                descAr: '• مؤلف واحد: (Malik, 2022)\n• مؤلفان: (Malik and Hashmi, 2022)\n• أكثر من مؤلفين: (Archer et al., 2017)\n• برامج إدارة المراجع: EndNote, Mendeley, Zotero.',
+                                descEn: '1 author (Malik, 2022), 2 authors (Malik and Hashmi, 2022), 3+ authors (Archer et al., 2017). Managers: EndNote, Mendeley, Zotero.'
+                            },
+                            {
+                                termAr: 'تطبيقات الذكاء الاصطناعي الستة في البحث',
+                                termEn: 'AI Tools in Scientific Research (6 Roles)',
+                                descAr: '1. توليد الأفكار والفرضيات: ChatGPT, Claude, Gemini, Copilot.\n2. البحث في الأدبيات وتلخيصها: Scopus AI, Google Scholar Labs, Consensus, Connected Papers, Semantic Scholar, Elicit, ResearchRabbit.\n3. تدوين الملاحظات: Google NotebookLM, Paperguide, Zotero AI.\n4. تحليل البيانات: ATLAS.ti, NVivo, Custom ML.\n5. الكتابة والعروض: Paperpal, Grammarly, Beautiful.ai.\n6. إدارة المراجع: Scite.',
+                                descEn: 'Ideation (ChatGPT/Gemini), Literature (Consensus/Elicit/Connected Papers), Notes (NotebookLM), Data (NVivo), Writing (Paperpal), Citations (Scite).'
+                            },
+                            {
+                                termAr: 'عناصر كتابة الأمر للذكاء الاصطناعي وضوابطه',
+                                termEn: '6 Elements of an AI Prompt & Responsible Use',
+                                descAr: 'العناصر الستة (يمكن تحسينها بأداة Prompt Cowboy): (1) المهمة Task، (2) الغرض Purpose، (3) المادة Material، (4) القيود Limits، (5) التنسيق Format، (6) المصادر Sources.\nالضوابط: التحقق من المراجع المختلقة (Hallucinated papers)، حماية البيانات غير المنشورة، والحفاظ على الحكم البشري.',
+                                descEn: '6 Prompt Elements: Task, Purpose, Material, Limits, Format, Sources. Guardrails: Verify hallucinated papers, protect sensitive data, human judgment.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mod5',
+                badge: 'المحاضرتان 9 و 10',
+                titleAr: 'جمع البيانات، التصميم التجريبي، الإلمام الكمي، والنشر العلمي',
+                titleEn: 'Data Collection, Experimental Design, Quantitative Literacy & Publishing',
+                cards: [
+                    {
+                        headingAr: 'أدوات جمع البيانات والتصميم التجريبي (المحاضرة 9)',
+                        headingEn: 'Data Collection Tools & Experimental Design',
+                        items: [
+                            {
+                                termAr: 'أدوات جمع البيانات المباشرة',
+                                termEn: 'Direct Data Collection Tools (5 Tools)',
+                                descAr: '1. الاستبيانات والمسوحات (Questionnaires & Surveys) مثل Google Forms.\n2. المقابلات (Interviews) وجهاً لوجه أو هاتفياً أو عبر الإنترنت.\n3. الملاحظات (Observations) المراقبة المنهجية للسلوك في بيئته الطبيعية.\n4. القياسات (Measurements) باستخدام الأجهزة والمستشعرات.\n5. التجارب (Experiments) إجراءات مضبوطة لاختبار الفرضيات.',
+                                descEn: 'Questionnaires/Surveys, Interviews, Observations, Measurements (sensors/lab tools), and Experiments.'
+                            },
+                            {
+                                termAr: 'المتغير المستقل والتابع والمبادئ الأربعة للتجربة',
+                                termEn: 'Variables & 4 Principles of Experimental Design',
+                                descAr: '• المتغير المستقل (Independent Variable): العامل الذي يغيّره الباحث عمداً ("ماذا أُغيّر؟").\n• المتغير التابع (Dependent Variable): العامل الذي يُقاس لمعرفة التأثير ("ماذا أقيس؟").\n• المبادئ الأربعة لضمان الصدق والموثوقية (Validity & Reliability):\n1. المعالجة (Manipulation) 2. الضبط (Control) 3. العشوائية (Randomization) لتقليل التحيز 4. التكرار (Replication) وزيادة حجم العينة (يُوصى ببرنامج GPower لحساب حجم العينة).',
+                                descEn: 'Independent (manipulated) vs Dependent (measured) variable. 4 Principles: Manipulation, Control, Randomization, Replication (GPower for sample size).'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'أنواع البيانات، الإلمام الكمي، والتحليل الإحصائي (المحاضرة 9)',
+                        headingEn: 'Data Types, Quantitative Literacy & Statistical Tools',
+                        items: [
+                            {
+                                termAr: 'أنواع البيانات الثلاثة',
+                                termEn: 'Quantitative, Qualitative & Mixed Data',
+                                descAr: '• البيانات الكمية (Quantitative): رقمية قابلة للعد والقياس (العمر، الطول، الوزن، الحرارة).\n• البيانات النوعية (Qualitative): وصفية قائمة على التفسير (الألوان، الملمس، النوع، الجنسية).\n• البيانات المختلطة (Mixed Data): تجمع بين الأرقام والمعاني والسياق.',
+                                descEn: 'Quantitative (numerical/measurable), Qualitative (descriptive), Mixed (combines both).'
+                            },
+                            {
+                                termAr: 'قواعد الجداول والأشكال في الأبحاث',
+                                termEn: 'Tables vs. Figures Rules',
+                                descAr: '• الجداول (Tables): يوضع العنوان (Caption) أعلى الجدول (Above)، وتُكتب كلمة Table كاملة دائماً دون اختصار.\n• الأشكال (Figures): تشمل الرسوم البيانية والخرائط والصور، يوضع العنوان أسفل الشكل (Below)، ويمكن اختصارها إلى Fig. في المتن.',
+                                descEn: 'Tables: Caption ABOVE, never abbreviate "Table". Figures: Caption BELOW, may abbreviate as "Fig." in text.'
+                            },
+                            {
+                                termAr: 'أدوات التحليل الإحصائي',
+                                termEn: 'Statistical Analysis Tools (Excel, SPSS, R & Python)',
+                                descAr: '• Excel: للمبتدئين والبيانات الصغيرة/المتوسطة (المتوسط Mean، الوسيط Median، الرسوم البسيطة).\n• SPSS: حزمة متخصصة للاختبارات الإحصائية (t-tests, One-way & Two-way ANOVA, Correlation).\n• R و Python: لغات برمجة للتحليل المتقدم، البيانات الضخمة، وتعلم الآلة (Machine Learning).',
+                                descEn: 'Excel (basic/descriptive stats), SPSS (t-tests, ANOVA, Correlation), R & Python (advanced stats, big data, Machine Learning).'
+                            }
+                        ]
+                    },
+                    {
+                        headingAr: 'مراحل النشر العلمي التسع، أسباب الرفض، وأنواع النشر (المحاضرة 10)',
+                        headingEn: '9 Publishing Stages, Rejection Reasons & Publishing Types',
+                        items: [
+                            {
+                                termAr: 'مراحل عملية النشر العلمي التسع',
+                                termEn: '9 Stages of Scientific Publishing',
+                                descAr: '1. إعداد المخطوطة (Manuscript Preparation) -> 2. اختيار المجلة (Journal Selection عبر Elsevier/Paperpal/Trinka Finder) -> 3. إرسال المخطوطة (Submission) -> 4. الفحص التحريري (Editorial Screening) -> 5. تحكيم الأقران (Peer Review) -> 6. المراجعة وإعادة الإرسال (Revision & Resubmission) -> 7. القبول (Acceptance) -> 8. التدقيق الطباعي (Proofing) -> 9. النشر النهائي (Final Publication).',
+                                descEn: '1. Preparation, 2. Journal Selection, 3. Submission, 4. Editorial Screening, 5. Peer Review, 6. Revision, 7. Acceptance, 8. Proofing, 9. Final Publication.'
+                            },
+                            {
+                                termAr: 'أسباب رفض المخطوطات العلمية',
+                                termEn: 'Reasons for Manuscript Rejection',
+                                descAr: 'عدم التوافق مع نطاق المجلة (Mismatch with scope)، افتقار البحث للجدة والأصالة (Lack of novelty)، عيوب التصميم التجريبي أو التحليل الإحصائي، ضعف تفسير النتائج أو الأهمية العلمية، وسوء تنظيم المخطوطة.',
+                                descEn: 'Mismatch with scope, lack of novelty, inappropriate experimental design or stats, weak interpretation/significance, poor organization.'
+                            },
+                            {
+                                termAr: 'أنواع النشر العلمي الثلاثة',
+                                termEn: 'Subscription-Based, Open Access & Open Science',
+                                descAr: '• النشر القائم على الاشتراك (Subscription-Based): يتطلب دفع رسوم اشتراك للوصول للنص الكامل.\n• النشر ذو الوصول المفتوح (Open Access): إتاحة المقالات والكتب مجاناً للجميع عبر الإنترنت.\n• نشر العلم المفتوح (Open Science): نموذج أشمل يشمل الوصول المفتوح للأبحاث والمنهجيات والبيانات والأكواد البرمجية وتقارير التحكيم المفتوحة.',
+                                descEn: 'Subscription-Based (paid access), Open Access (free articles/books), Open Science (open access to papers, data, code, methods, and peer review).'
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // 2. FLASHCARDS DATA (25 Key Concepts across all 10 lectures)
+        const flashcardsData = [
+            { badge: 'محاضرة 1', en: 'Search Process vs. Research (Inquiry)', ar: 'عملية البحث مقابل الاستقصاء البحثي', backAr: 'Search Process: استرجاع إجابات موجودة مسبقاً بسرعة. أما Research (Inquiry): ينطلق من تساؤل وتجارب وبيانات مع تحليل وتوليف لإنتاج معرفة ونظريات جديدة.', backEn: 'Search retrieves existing known answers quickly; Research (Inquiry) uses experiments/data and synthesis/analysis to generate new insights and theories.' },
+            { badge: 'محاضرة 2', en: 'Basic vs. Applied Research', ar: 'البحث الأساسي مقابل البحث التطبيقي', backAr: 'البحث الأساسي يوسّع المعرفة النظرية دون تطبيق عملي فوري، بينما البحث التطبيقي يعالج مشكلات وقضايا عملية محددة.', backEn: 'Basic research expands knowledge without immediate practical application; Applied research addresses specific practical issues.' },
+            { badge: 'محاضرة 2', en: 'Three Sources of Research Gaps', ar: 'مصادر الفجوات البحثية الثلاثة', backAr: '1. فجوات مبنية على الأدبيات (Literature-Based) 2. البحث بالذكاء الاصطناعي (AI-Based) 3. التحديات الواقعية (UN SDGs & Egypt Vision 2030).', backEn: '1. Literature-Based Gaps, 2. AI-Based Gap Search, 3. Real-World Challenges (Global UN SDGs & National Egypt Vision 2030).' },
+            { badge: 'محاضرة 3', en: '6 Criteria of Researchable Problems', ar: 'المعايير الستة للمشكلات القابلة للبحث', backAr: 'مدعومة بالأدبيات (Supported by Literature)، ذات أهمية (Significant)، مواكبة للوقت (Timely)، أصيلة (Novel)، محددة وواضحة (Specific & Clear)، قابلة للبحث (Researchable).', backEn: 'Supported by Literature, Significant, Timely, Novel, Specific and Clear, and Researchable.' },
+            { badge: 'محاضرة 4', en: 'Thesis vs. Doctoral Dissertation', ar: 'الرسالة الجامعية مقابل أطروحة الدكتوراه', backAr: 'Thesis تُقدّم لنيل البكالوريوس أو الماجستير، بينما Doctoral Dissertation هي أعلى مستوى أكاديمي لنيل الدكتوراه (Ph.D.) وتقدم إسهامات أصيلة.', backEn: 'Thesis is for Bachelor’s or Master’s degree; Doctoral Dissertation is the highest academic level for Ph.D. with original contributions.' },
+            { badge: 'محاضرة 4', en: 'Primary, Secondary & Tertiary Sources', ar: 'المصادر الأولية والثانوية والثالثية', backAr: 'الأولية: أدلة مباشرة (مقالات بحثية، رسائل، مقابلات). الثانوية: تفسر الأولية (كتب دراسية، Review articles). الثالثية: تلخص وتنظم (موسوعات، قواميس، أطالس).', backEn: 'Primary (firsthand evidence: research articles), Secondary (interprets primary: textbooks, review articles), Tertiary (compiles/summarizes: encyclopedias, dictionaries).' },
+            { badge: 'محاضرة 5', en: 'Surface Web vs. Deep Web', ar: 'الويب السطحي مقابل الويب العميق', backAr: 'الويب السطحي مفهرس في Google وBing للمعلومات العامة. الويب العميق غير مفهرس ويتطلب قواعد بيانات أكاديمية مثل EKB وScopus.', backEn: 'Surface Web is indexed by standard engines (Google); Deep Web is not indexed and accessed via academic databases (EKB, Scopus, PubMed).' },
+            { badge: 'محاضرة 5', en: 'Boolean Operators & Truncation', ar: 'معاملات البحث المنطقية والبتر', backAr: 'AND (تضييق بجمع الكلمات)، OR (توسيع بأي كلمة)، NOT (استبعاد)، علامات التنصيص (" ") للعبارة المطابقة، والنجمة (*) لجميع مشتقات الكلمة.', backEn: 'AND (includes all), OR (includes any), NOT (excludes), Quotation marks (" ") for exact phrase, Truncation (*) for word variants.' },
+            { badge: 'محاضرة 6', en: 'Corresponding Author (*)', ar: 'المؤلف المراسل', backAr: 'يُميّز بعلامة النجمة (*) في الورقة البحثية وهو المسؤول عن التواصل مع المجلة والقراء.', backEn: 'Marked with an asterisk (*) in the authors list; handles communication with the journal and readers.' },
+            { badge: 'محاضرة 6', en: 'Results vs. Discussion Sections', ar: 'قسم النتائج مقابل قسم المناقشة', backAr: 'Results: يعرض النتائج بالجداول والأشكال ويصفها فقط دون تفسير. Discussion: يفسر النتائج ويقارنها بالدراسات السابقة.', backEn: 'Results presents findings via tables/figures with description only (no interpretation); Discussion interprets findings and compares with prior studies.' },
+            { badge: 'محاضرة 6', en: 'Reproducibility in Methods', ar: 'إمكانية التكرار في قسم المنهجية', backAr: 'كتابة خطوات التصميم التجريبي والتحليل الإحصائي بتفصيل كافٍ يمكّن باحثين آخرين من إعادة التجربة والحصول على نفس النتائج.', backEn: 'Writing study design and statistical analysis procedures in enough detail to allow others to repeat the study.' },
+            { badge: 'محاضرة 7', en: 'Fabrication vs. Falsification', ar: 'التلفيق مقابل التزوير البحثي', backAr: 'التلفيق (Fabrication): اختلاق بيانات أو نتائج غير موجودة أصلاً. التزوير (Falsification): التلاعب بالبيانات أو الصور أو العمليات البحثية القائمة.', backEn: 'Fabrication is making up fake data/results; Falsification is manipulating existing data, processes, or images.' },
+            { badge: 'محاضرة 7', en: 'AI Disclosure & Authorship', ar: 'الشفافية في استخدام الذكاء الاصطناعي', backAr: 'يجب الإفصاح بوضوح عن استخدام أدوات AI، ولا يجوز إدراجها كمؤلف أو مؤلف مشارك لعدم أهليتها القانونية والأخلاقية.', backEn: 'Must disclose AI usage transparently; AI cannot be listed as an author or co-author due to lack of legal and ethical accountability.' },
+            { badge: 'محاضرة 7', en: 'Acceptable Similarity Limit', ar: 'نسبة التشابه المقبولة في الأبحاث', backAr: 'أقل من 20% في الرسائل العلمية، بشرط أن يكون التشابه ناتجاً عن مراجع موثقة بشكل صحيح أو مصطلحات قياسية.', backEn: 'Less than 20% in theses/dissertations, provided similarities come from properly cited references or standard terminology.' },
+            { badge: 'محاضرة 7', en: 'Self-Plagiarism', ar: 'الانتحال الذاتي', backAr: 'إعادة استخدام أعمالك أو نصوصك المنشورة سابقاً وتقديمها كعمل جديد دون توثيقها والإشارة إليها.', backEn: 'Reusing your own previously published work without proper citation.' },
+            { badge: 'محاضرة 8', en: 'In-text Citation Rules (1, 2, 3+ Authors)', ar: 'قواعد التوثيق داخل المتن', backAr: 'مؤلف واحد: (Malik, 2022) | مؤلفان: (Malik and Hashmi, 2022) | ثلاثة فأكثر: (Archer et al., 2017).', backEn: '1 author: (Malik, 2022) | 2 authors: (Malik and Hashmi, 2022) | 3+ authors: (Archer et al., 2017).' },
+            { badge: 'محاضرة 8', en: '6 Elements of an AI Prompt', ar: 'العناصر الستة لكتابة أمر الذكاء الاصطناعي', backAr: '1. المهمة (Task) 2. الغرض (Purpose) 3. المادة (Material) 4. القيود (Limits) 5. التنسيق (Format) 6. المصادر (Sources).', backEn: '1. Task, 2. Purpose, 3. Material, 4. Limits, 5. Format, 6. Sources.' },
+            { badge: 'محاضرة 8', en: 'Hallucinated Papers', ar: 'المراجع المختلقة بالذكاء الاصطناعي', backAr: 'مراجع وهمية غير موجودة في الواقع قد يختلقها الذكاء الاصطناعي، لذا يجب التحقق البشري من صحة كل مرجع.', backEn: 'Fake, non-existent references generated by AI tools; researchers must manually verify every reference.' },
+            { badge: 'محاضرة 9', en: 'Independent vs. Dependent Variable', ar: 'المتغير المستقل مقابل المتغير التابع', backAr: 'المستقل (Independent): ما يغيّره الباحث عمداً (مثل جرعة الدواء). التابع (Dependent): ما يُقاس لمعرفة التأثير (مثل تحسن الأعراض).', backEn: 'Independent Variable is intentionally manipulated ("What do I change?"); Dependent Variable is measured ("What do I measure?").' },
+            { badge: 'محاضرة 9', en: '4 Principles of Experimental Design', ar: 'المبادئ الأربعة للتصميم التجريبي', backAr: '1. المعالجة (Manipulation) 2. الضبط (Control) 3. العشوائية (Randomization) 4. التكرار (Replication) باستخدام برنامج GPower لحساب العينة.', backEn: '1. Manipulation, 2. Control, 3. Randomization (minimizes bias), 4. Replication (GPower recommended for sample size).' },
+            { badge: 'محاضرة 9', en: 'Tables vs. Figures Captions', ar: 'موضع عناوين الجداول والأشكال', backAr: 'عنوان الجدول (Table) يوضع أعلى الجدول (Above) ولا تُختصر كلمة Table. عنوان الشكل (Figure) يوضع أسفل الشكل (Below) ويمكن اختصارها إلى Fig.', backEn: 'Table captions go ABOVE (never abbreviate Table); Figure captions go BELOW (may abbreviate as Fig.).' },
+            { badge: 'محاضرة 9', en: 'Statistical Tools (Excel, SPSS, R/Python)', ar: 'أدوات التحليل الإحصائي', backAr: 'Excel للإحصاء الوصفي البسيط، SPSS للاختبارات المتخصصة (t-tests, ANOVA, Correlation)، و R/Python للبيانات الضخمة وتعلم الآلة.', backEn: 'Excel (basic/descriptive), SPSS (t-tests, ANOVA, Correlation), R & Python (big data, advanced stats, Machine Learning).' },
+            { badge: 'محاضرة 10', en: 'Peer Review vs. Editorial Screening', ar: 'الفحص التحريري مقابل تحكيم الأقران', backAr: 'Editorial Screening: تقييم أولي من رئيس التحرير لنطاق المجلة. Peer Review: تقييم علمي دقيق من محكمين متخصصين في نفس المجال.', backEn: 'Editorial Screening is initial check by Editor-in-Chief; Peer Review is rigorous evaluation by domain specialists.' },
+            { badge: 'محاضرة 10', en: 'Proofing Stage', ar: 'مرحلة التدقيق الطباعي قبل النشر', backAr: 'المرحلة الثامنة في النشر العلمي: مراجعة وتصحيح النسخة النهائية المعدة لما قبل النشر مباشرة بعد القبول.', backEn: 'Stage 8 of publishing: reviewing and correcting the final pre-publication layout after acceptance.' },
+            { badge: 'محاضرة 10', en: 'Open Access vs. Open Science', ar: 'الوصول المفتوح مقابل العلم المفتوح', backAr: 'Open Access: إتاحة المقالات مجاناً للقراءة. Open Science: نموذج أشمل يتيح المقالات والبيانات الخام والأكواد والمنهجيات وتقارير التحكيم.', backEn: 'Open Access provides free articles/books; Open Science shares papers, raw data, code, methods, and open peer-review reports.' }
+        ];
+
+        // 3. COMPREHENSIVE 30-QUESTION BANK (Covering Lectures 1 to 10)
+        const quizBank = [
+            // Lectures 1-2 (6 Questions)
+            {
+                range: '1-2', lecture: 'المحاضرة 1',
+                qAr: 'ما الفرق الجوهري بين عملية البحث (Search Process) والاستقصاء البحثي (Research / Inquiry)؟',
+                qEn: 'What is the fundamental difference between the Search Process and Research (Inquiry)?',
+                options: [
+                    { ar: 'عملية البحث تسترجع إجابات موجودة مسبقاً بسرعة، بينما الاستقصاء البحثي ينتج معرفة ونظريات جديدة عبر التحليل والتوليف', en: 'Search retrieves existing known answers quickly, while Research produces new insights/theories via synthesis & analysis' },
+                    { ar: 'عملية البحث تتطلب تجارب معملية دائماً، بينما الاستقصاء البحثي يعتمد على جوجل فقط', en: 'Search always requires lab experiments, while Research relies only on Google' },
+                    { ar: 'كلاهما مصطلحان متطابقان تماماً ولا يوجد أي فرق بينهما', en: 'Both are identical terms with no difference' },
+                    { ar: 'الاستقصاء البحثي يقتصر على العلوم الإنسانية فقط', en: 'Research inquiry is limited to humanities only' }
+                ],
+                correct: 0,
+                expAr: 'عملية البحث (Search Process) تهدف لاسترجاع حقائق موجودة مسبقاً، أما الاستقصاء البحثي (Research) فيعتمد على البيانات والتجارب والتوليف والتحليل لإنتاج رؤى ونظريات جديدة.',
+                expEn: 'Search Process retrieves existing facts, whereas Research (Inquiry) uses data, experiments, and synthesis & analysis to generate new insights.'
+            },
+            {
+                range: '1-2', lecture: 'المحاضرة 2',
+                qAr: 'أي نوع من الأبحاث يهدف إلى توسيع المعرفة العلمية دون وجود تطبيق عملي فوري؟',
+                qEn: 'Which type of research aims to expand scientific knowledge without an immediate practical application?',
+                options: [
+                    { ar: 'البحث التطبيقي (Applied Research)', en: 'Applied Research' },
+                    { ar: 'البحث الأساسي (Basic Research)', en: 'Basic Research' },
+                    { ar: 'تقرير الحالة (Case Report)', en: 'Case Report' },
+                    { ar: 'التدقيق الطباعي (Proofing)', en: 'Proofing' }
+                ],
+                correct: 1,
+                expAr: 'البحث الأساسي (Basic Research) يركز على تطوير النظريات وتوسيع المعرفة دون تطبيق عملي فوري، عكس البحث التطبيقي (Applied Research).',
+                expEn: 'Basic Research advances knowledge without immediate practical application, unlike Applied Research.'
+            },
+            {
+                range: '1-2', lecture: 'المحاضرة 2',
+                qAr: 'تُعد أهداف التنمية المستدامة للأمم المتحدة (UN SDGs) ورؤية مصر 2030 أمثلة على أي مصدر من مصادر الفجوات البحثية؟',
+                qEn: 'UN Sustainable Development Goals (SDGs) and Egypt Vision 2030 belong to which source of research gaps?',
+                options: [
+                    { ar: 'الفجوات المبنية على الأدبيات السابقة (Literature-Based Gaps)', en: 'Literature-Based Gaps' },
+                    { ar: 'البحث عن الفجوات بالذكاء الاصطناعي (AI-Based Gap Search)', en: 'AI-Based Gap Search' },
+                    { ar: 'التحديات الواقعية والأولويات العالمية والوطنية (Real-World Challenges)', en: 'Real-World Challenges (Global & National Priorities)' },
+                    { ar: 'الانتحال الأكاديمي (Plagiarism)', en: 'Plagiarism' }
+                ],
+                correct: 2,
+                expAr: 'التحديات الواقعية (Real-World Challenges) تشمل الأولويات العالمية (UN SDGs) والأولويات الوطنية (رؤية مصر 2030).',
+                expEn: 'Real-World Challenges include Global Priorities (UN SDGs) and National Priorities (Egypt Vision 2030).'
+            },
+            {
+                range: '1-2', lecture: 'المحاضرة 2',
+                qAr: 'أي مما يلي لا يُعد من الاتجاهات البحثية العلمية الحديثة (Current Science Research Trends) المذكورة في المحاضرة الثانية؟',
+                qEn: 'Which of the following is NOT listed among the Current Science Research Trends in Lecture 2?',
+                options: [
+                    { ar: 'الذكاء الاصطناعي واكتشاف الأدوية (AI & Drug Discovery)', en: 'AI & Drug Discovery' },
+                    { ar: 'علوم وهندسة المواد (Materials Science & Engineering)', en: 'Materials Science & Engineering' },
+                    { ar: 'استكشاف الأرض والفضاء (Earth & Space Exploration)', en: 'Earth & Space Exploration' },
+                    { ar: 'التنقيب التقليدي عن الفحم الحجري (Traditional Coal Mining)', en: 'Traditional Coal Mining' }
+                ],
+                correct: 3,
+                expAr: 'الاتجاهات الأربعة الحديثة هي: الذكاء الاصطناعي واكتشاف الأدوية، العلوم الحياتية والصحية المتقدمة، علوم وهندسة المواد، واستكشاف الأرض والفضاء.',
+                expEn: 'The four trends are AI & Drug Discovery, Next-Gen Life Sciences, Materials Science & Engineering, and Earth & Space Exploration.'
+            },
+            {
+                range: '1-2', lecture: 'المحاضرة 2',
+                qAr: 'من أغراض البحث العلمي (Purpose of Research) دعم صنع القرار والسياسات وسد الفجوات البحثية.',
+                qEn: 'True or False: Informing decision-making/policy and filling research gaps are core purposes of research.',
+                options: [
+                    { ar: 'صحيح (True)', en: 'True' },
+                    { ar: 'خطأ (False)', en: 'False' }
+                ],
+                correct: 0,
+                expAr: 'إجابة صحيحة؛ أغراض البحث تشمل توسيع المعرفة، حل المشكلات، دعم صنع القرار والسياسات، وسد الفجوات البحثية.',
+                expEn: 'True; research purposes include expanding knowledge, solving problems, informing policy, and filling research gaps.'
+            },
+            {
+                range: '1-2', lecture: 'المحاضرة 1',
+                qAr: 'في خطوات الاستقصاء البحثي (Research Inquiry)، ما العملية التي تلي جمع البيانات والتجارب للوصول إلى استنتاجات ونظريات؟',
+                qEn: 'In Research Inquiry, what process follows studies, experiments, and data sets to produce conclusions and theories?',
+                options: [
+                    { ar: 'التوليف والتحليل (Synthesis & Analysis)', en: 'Synthesis & Analysis' },
+                    { ar: 'النسخ واللصق (Copy & Paste)', en: 'Copy & Paste' },
+                    { ar: 'التدقيق الطباعي (Proofing)', en: 'Proofing' },
+                    { ar: 'التلفيق (Fabrication)', en: 'Fabrication' }
+                ],
+                correct: 0,
+                expAr: 'يعتمد الاستقصاء البحثي على التوليف والتحليل (Synthesis & Analysis) للبيانات والتجارب لإنتاج رؤى واستنتاجات جديدة.',
+                expEn: 'Research relies on Synthesis & Analysis of studies and data to produce new insights and theories.'
+            },
+
+            // Lectures 3-4 (6 Questions)
+            {
+                range: '3-4', lecture: 'المحاضرة 3',
+                qAr: 'أي معيار من معايير المشكلة القابلة للبحث يعني إمكانية دراستها بواقعية باستخدام المناهج والموارد والوقت المتاح؟',
+                qEn: 'Which criterion of a researchable problem means it can be realistically investigated using available methods, resources, and time?',
+                options: [
+                    { ar: 'أصيلة / جديدة (Novel)', en: 'Novel' },
+                    { ar: 'مواكبة للوقت (Timely)', en: 'Timely' },
+                    { ar: 'قابلة للبحث (Researchable)', en: 'Researchable' },
+                    { ar: 'مدعومة بالأدبيات (Supported by Literature)', en: 'Supported by Literature' }
+                ],
+                correct: 2,
+                expAr: 'معيار (Researchable) يعني أن المشكلة قابلة للاستقصاء بواقعية ضمن الإمكانات والوقت والموارد المتاحة.',
+                expEn: 'Researchable means the problem can be realistically investigated with available methods, resources, and time.'
+            },
+            {
+                range: '3-4', lecture: 'المحاضرة 3',
+                qAr: 'ما نوع المقال العلمي الذي يُلخّص ويُحلّل الأبحاث القائمة والمنشورة سابقاً حول موضوع معين دون عرض تجارب جديدة؟',
+                qEn: 'Which type of journal article summarizes and analyzes existing research on a topic without presenting new experiments?',
+                options: [
+                    { ar: 'المقال الأصلي البحثي (Original Research Article)', en: 'Original Research Article' },
+                    { ar: 'مقال المراجعة (Review Article)', en: 'Review Article' },
+                    { ar: 'تقرير الحالة (Case Report)', en: 'Case Report' },
+                    { ar: 'براءة الاختراع (Patent)', en: 'Patent' }
+                ],
+                correct: 1,
+                expAr: 'مقال المراجعة (Review Article) يقوم بتلخيص وتحليل الأدبيات والدراسات المنشورة مسبقاً ويُعد مصدراً ثانوياً.',
+                expEn: 'A Review Article summarizes and analyzes existing published research and is considered a secondary source.'
+            },
+            {
+                range: '3-4', lecture: 'المحاضرة 4',
+                qAr: 'ما الفرق بين (Thesis) و (Doctoral Dissertation)؟',
+                qEn: 'What is the difference between a Thesis and a Doctoral Dissertation?',
+                options: [
+                    { ar: 'Thesis تُقدّم للبكالوريوس أو الماجستير، بينما Doctoral Dissertation تُقدّم لنيل درجة الدكتوراه (Ph.D.)', en: 'Thesis is for Bachelor’s/Master’s, while Doctoral Dissertation is for a Ph.D. degree' },
+                    { ar: 'Thesis أطول من أطروحة الدكتوراه دائماً', en: 'Thesis is always longer than a Doctoral Dissertation' },
+                    { ar: 'Doctoral Dissertation تُقدّم لطلاب السنة الأولى فقط', en: 'Doctoral Dissertation is for first-year students only' },
+                    { ar: 'لا يوجد فرق بينهما في الدرجة الأكاديمية', en: 'There is no difference in academic degree' }
+                ],
+                correct: 0,
+                expAr: 'الرسالة (Thesis) تُقدّم لدرجة البكالوريوس أو الماجستير، أما أطروحة الدكتوراه (Doctoral Dissertation) فهي أعلى مستوى أكاديمي لنيل الدكتوراه.',
+                expEn: 'A Thesis is submitted at the Bachelor’s or Master’s level, while a Doctoral Dissertation is submitted for a Ph.D.'
+            },
+            {
+                range: '3-4', lecture: 'المحاضرة 4',
+                qAr: 'تُصنّف الموسوعات (Encyclopedias)، القواميس، الأطالس، وقواعد البيانات ضمن أي نوع من مصادر المعرفة؟',
+                qEn: 'Encyclopedias, dictionaries, atlases, and databases are classified as which type of knowledge source?',
+                options: [
+                    { ar: 'المصادر الأولية (Primary Sources)', en: 'Primary Sources' },
+                    { ar: 'المصادر الثانوية (Secondary Sources)', en: 'Secondary Sources' },
+                    { ar: 'المصادر الثالثية (Tertiary Sources)', en: 'Tertiary Sources' },
+                    { ar: 'المصادر غير الموثوقة (Unreliable Sources)', en: 'Unreliable Sources' }
+                ],
+                correct: 2,
+                expAr: 'المصادر الثالثية (Tertiary Sources) تجمع وتنظم وتلخص المعلومات من المصادر الأولية والثانوية مثل القواميس والموسوعات.',
+                expEn: 'Tertiary Sources compile, organize, or summarize information from primary and secondary sources.'
+            },
+            {
+                range: '3-4', lecture: 'المحاضرة 4',
+                qAr: 'أي مما يلي يُعد مثالاً على المصادر الأولية (Primary Sources)؟',
+                qEn: 'Which of the following is an example of a Primary Source?',
+                options: [
+                    { ar: 'الكتاب الدراسي الجامعي (University Textbook)', en: 'University Textbook' },
+                    { ar: 'مقال المراجعة (Review Article)', en: 'Review Article' },
+                    { ar: 'المقال البحثي الأصلي ووقائع المؤتمرات (Original Research Article & Conference Proceedings)', en: 'Original Research Article & Conference Proceedings' },
+                    { ar: 'الموسوعة العلمية (Encyclopedia)', en: 'Encyclopedia' }
+                ],
+                correct: 2,
+                expAr: 'المقالات البحثية الأصلية ووقائع المؤتمرات والرسائل الجامعية تقدم أدلة مباشرة وأصيلة لذا تُعد مصادر أولية.',
+                expEn: 'Original research articles, theses, and conference proceedings provide firsthand evidence, making them Primary Sources.'
+            },
+            {
+                range: '3-4', lecture: 'المحاضرة 3',
+                qAr: 'الوثيقة القانونية التي تصف اختراعاً أو عملية أو منتجاً جديداً لتوفير معرفة تقنية وابتكارية تُسمى:',
+                qEn: 'A legal document describing an invention, process, or product to provide technical/innovative knowledge is called:',
+                options: [
+                    { ar: 'براءة اختراع (Patent)', en: 'Patent' },
+                    { ar: 'تقرير حالة (Case Report)', en: 'Case Report' },
+                    { ar: 'فصل كتاب (Book Chapter)', en: 'Book Chapter' },
+                    { ar: 'ملخص مؤتمر (Conference Abstract)', en: 'Conference Abstract' }
+                ],
+                correct: 0,
+                expAr: 'براءة الاختراع (Patent) هي وثيقة قانونية تحمي وتصف الاختراعات والعمليات التقنية المبتكرة.',
+                expEn: 'A Patent is a legal document describing inventions, processes, or products.'
+            },
+
+            // Lectures 5-6 (6 Questions)
+            {
+                range: '5-6', lecture: 'المحاضرة 5',
+                qAr: 'قواعد البيانات الأكاديمية المحكمة مثل بنك المعرفة المصري (EKB) و Scopus و Web of Science تقع ضمن:',
+                qEn: 'Peer-reviewed academic databases such as EKB, Scopus, and Web of Science are part of the:',
+                options: [
+                    { ar: 'الويب السطحي (Surface Web)', en: 'Surface Web' },
+                    { ar: 'الويب العميق (Deep Web)', en: 'Deep Web' },
+                    { ar: 'وسائل التواصل الاجتماعي (Social Media)', en: 'Social Media' },
+                    { ar: 'المدونات العامة (Public Blogs)', en: 'Public Blogs' }
+                ],
+                correct: 1,
+                expAr: 'الويب العميق (Deep Web) غير مفهرس بمحركات البحث التقليدية ويُوصل إليه عبر قواعد البيانات الأكاديمية وأنظمة المكتبات.',
+                expEn: 'The Deep Web is not indexed by standard search engines and is accessed via institutional databases like EKB and Scopus.'
+            },
+            {
+                range: '5-6', lecture: 'المحاضرة 5',
+                qAr: 'عند البحث في قواعد البيانات، ما وظيفة الرمز (*) في كلمة مثل (environ*)؟',
+                qEn: 'In database searching, what is the function of the truncation symbol (*) in (environ*)?',
+                options: [
+                    { ar: 'استبعاد الكلمة من نتائج البحث', en: 'Exclude the word from search results' },
+                    { ar: 'إيجاد جميع مشتقات الكلمة (مثل environment, environmental)', en: 'Find all word variants (e.g., environment, environmental)' },
+                    { ar: 'البحث عن العبارة المطابقة تماماً فقط', en: 'Search for the exact phrase only' },
+                    { ar: 'ترجمة الكلمة إلى اللغة العربية', en: 'Translate the word into Arabic' }
+                ],
+                correct: 1,
+                expAr: 'يُسمى البتر (Truncation *) ويُستخدم لاسترجاع جميع المشتقات والنهايات المختلفة لجذر الكلمة.',
+                expEn: 'Truncation (*) finds all variants and endings of a root word.'
+            },
+            {
+                range: '5-6', lecture: 'المحاضرة 5',
+                qAr: 'أي معامل منطقي (Boolean Operator) يُستخدم لاستبعاد مصطلح معين من نتائج البحث؟',
+                qEn: 'Which Boolean operator is used to exclude a specific term from search results?',
+                options: [
+                    { ar: 'AND', en: 'AND' },
+                    { ar: 'OR', en: 'OR' },
+                    { ar: 'NOT / (-)', en: 'NOT / (-)' },
+                    { ar: '" "', en: '" "' }
+                ],
+                correct: 2,
+                expAr: 'المعامل NOT (أو علامة الطرح -) يستبعد الكلمات غير المرغوبة مثل: environment NOT pollution.',
+                expEn: 'NOT / (-) excludes unwanted terms (e.g., environment NOT pollution).'
+            },
+            {
+                range: '5-6', lecture: 'المحاضرة 6',
+                qAr: 'علامة النجمة (*) بجانب اسم أحد المؤلفين في الورقة البحثية تشير إلى أنه:',
+                qEn: 'An asterisk (*) next to an author’s name in a research paper indicates the:',
+                options: [
+                    { ar: 'المؤلف الأقل مساهمة في البحث', en: 'Author with the least contribution' },
+                    { ar: 'المؤلف المراسل (Corresponding Author)', en: 'Corresponding Author' },
+                    { ar: 'المراجع اللغوي للمجلة', en: 'Journal language editor' },
+                    { ar: 'ممول البحث فقط', en: 'Funding sponsor only' }
+                ],
+                correct: 1,
+                expAr: 'يُميّز المؤلف المراسل (Corresponding author) بعلامة (*) للتواصل مع هيئة التحرير والباحثين.',
+                expEn: 'The Corresponding author is marked with an asterisk (*).'
+            },
+            {
+                range: '5-6', lecture: 'المحاضرة 6',
+                qAr: 'في أي قسم من الورقة البحثية يتم عرض النتائج بالجداول والأشكال ووصفها فقط دون تفسيرها؟',
+                qEn: 'In which section of a research paper are findings presented via tables/figures with description only (no interpretation)?',
+                options: [
+                    { ar: 'المقدمة (Introduction)', en: 'Introduction' },
+                    { ar: 'النتائج (Results)', en: 'Results' },
+                    { ar: 'المناقشة (Discussion)', en: 'Discussion' },
+                    { ar: 'الخاتمة (Conclusion)', en: 'Conclusion' }
+                ],
+                correct: 1,
+                expAr: 'قسم النتائج (Results) يعرض البيانات والنتائج بموضوعية دون تفسير، بينما يتم التفسير والمقارنة في قسم المناقشة (Discussion).',
+                expEn: 'The Results section presents findings objectively without interpretation; interpretation happens in the Discussion section.'
+            },
+            {
+                range: '5-6', lecture: 'المحاضرة 6',
+                qAr: 'قائمة (CASP checklist) تُستخدم كأداة في عملية:',
+                qEn: 'The CASP checklist is used as a tool for:',
+                options: [
+                    { ar: 'التقييم النقدي للدراسات والمصادر (Critical Appraisal)', en: 'Critical Appraisal of studies and sources' },
+                    { ar: 'تصميم الشعارات والرسوم البيانية', en: 'Designing logos and charts' },
+                    { ar: 'حساب نسبة الانتحال الأكاديمي', en: 'Calculating plagiarism percentage' },
+                    { ar: 'تنسيق المراجع تلقائياً', en: 'Formatting citations automatically' }
+                ],
+                correct: 0,
+                expAr: 'قائمة CASP من أشهر أدوات التقييم النقدي (Critical Appraisal) لفحص جودة الدراسات العلمية ومصداقيتها.',
+                expEn: 'The CASP checklist is a well-known tool for Critical Appraisal of scientific studies.'
+            },
+
+            // Lectures 7-8 (6 Questions)
+            {
+                range: '7-8', lecture: 'المحاضرة 7',
+                qAr: 'قيام الباحث بالتلاعب بالبيانات الحقيقية أو تعديل الصور البحثية لتغيير النتائج يُعرف باسم:',
+                qEn: 'Manipulating real data or altering research images to change outcomes is known as:',
+                options: [
+                    { ar: 'التلفيق (Fabrication)', en: 'Fabrication' },
+                    { ar: 'التزوير (Falsification)', en: 'Falsification' },
+                    { ar: 'إعادة الصياغة (Paraphrasing)', en: 'Paraphrasing' },
+                    { ar: 'المساءلة (Accountability)', en: 'Accountability' }
+                ],
+                correct: 1,
+                expAr: 'التزوير (Falsification) هو التلاعب بالبيانات أو العمليات البحثية أو الصور، أما التلفيق (Fabrication) فهو اختلاق بيانات من العدم.',
+                expEn: 'Falsification is manipulating existing data/images, while Fabrication is making up data from scratch.'
+            },
+            {
+                range: '7-8', lecture: 'المحاضرة 7',
+                qAr: 'هل يجوز إدراج أداة ذكاء اصطناعي (مثل ChatGPT) كمؤلف مشارك (Co-author) في ورقة بحثية؟',
+                qEn: 'Is it permissible to list an AI tool (e.g., ChatGPT) as a co-author on a research paper?',
+                options: [
+                    { ar: 'نعم، إذا كتب أكثر من نصف البحث', en: 'Yes, if it wrote more than half of the paper' },
+                    { ar: 'لا يجوز مطلقاً لعدم أهليتها القانونية والأخلاقية لتحمل المسؤولية', en: 'No, never, because AI lacks legal and ethical accountability' },
+                    { ar: 'نعم، في أبحاث علوم الحاسب فقط', en: 'Yes, in computer science papers only' },
+                    { ar: 'نعم، بشرط دفع رسوم إضافية للمجلة', en: 'Yes, provided extra journal fees are paid' }
+                ],
+                correct: 1,
+                expAr: 'وفق مبدأ الشفافية (AI Disclosure)، يجب الإفصاح عن استخدام الذكاء الاصطناعي ولكن لا يجوز إدراجه كمؤلف لعدم أهليته القانونية والأخلاقية.',
+                expEn: 'Under AI Disclosure rules, AI tools cannot be listed as authors due to lack of legal and ethical accountability.'
+            },
+            {
+                range: '7-8', lecture: 'المحاضرة 7',
+                qAr: 'ما هي نسبة التشابه المقبولة (Acceptable Similarity Limit) عادةً في الرسائل العلمية بالجامعات والمجلات المرموقة؟',
+                qEn: 'What is the typical Acceptable Similarity Limit required by universities and reputable journals?',
+                options: [
+                    { ar: 'أقل من 20% (بشرط توثيق المراجع بشكل صحيح)', en: 'Less than 20% (provided references are properly cited)' },
+                    { ar: 'أقل من 60%', en: 'Less than 60%' },
+                    { ar: '50% بالضبط', en: 'Exactly 50%' },
+                    { ar: 'لا توجد أي قيود على نسبة التشابه', en: 'There are no limits on similarity' }
+                ],
+                correct: 0,
+                expAr: 'تشترط الجامعات والمجلات المرموقة أن تكون نسبة التشابه أقل من 20%، شريطة أن تكون ناتجة عن مراجع موثقة أو مصطلحات قياسية.',
+                expEn: 'The acceptable similarity limit is typically <20%, resulting from properly cited sources or standard terms.'
+            },
+            {
+                range: '7-8', lecture: 'المحاضرة 8',
+                qAr: 'ما الصيغة الصحيحة للتوثيق داخل المتن (In-text Citation) لمرجع ألفه ثلاثة باحثين أو أكثر؟',
+                qEn: 'What is the correct In-text Citation format for a source written by three or more authors?',
+                options: [
+                    { ar: '(Archer, Smith, and Jones, 2017)', en: '(Archer, Smith, and Jones, 2017)' },
+                    { ar: '(Archer et al., 2017)', en: '(Archer et al., 2017)' },
+                    { ar: '(Archer & others, 2017)', en: '(Archer & others, 2017)' },
+                    { ar: '(2017, Archer)', en: '(2017, Archer)' }
+                ],
+                correct: 1,
+                expAr: 'عند وجود أكثر من مؤلفين (3 فأكثر)، يُكتب اسم المؤلف الأول متبوعاً بـ et al. ثم السنة: (Archer et al., 2017).',
+                expEn: 'For 3 or more authors, cite the first author followed by "et al." and the year: (Archer et al., 2017).'
+            },
+            {
+                range: '7-8', lecture: 'المحاضرة 8',
+                qAr: 'أي من الأدوات التالية تُعد من برامج إدارة المراجع (Citation Managers)؟',
+                qEn: 'Which of the following are Citation Managers?',
+                options: [
+                    { ar: 'EndNote, Mendeley, Zotero', en: 'EndNote, Mendeley, Zotero' },
+                    { ar: 'Excel, SPSS, GPower', en: 'Excel, SPSS, GPower' },
+                    { ar: 'Turnitin, iThenticate', en: 'Turnitin, iThenticate' },
+                    { ar: 'Photoshop, Illustrator', en: 'Photoshop, Illustrator' }
+                ],
+                correct: 0,
+                expAr: 'برامج EndNote و Mendeley و Zotero تُستخدم لاستيراد المراجع وتنسيقها وإنشاء القوائم تلقائياً.',
+                expEn: 'EndNote, Mendeley, and Zotero are specialized Citation Managers.'
+            },
+            {
+                range: '7-8', lecture: 'المحاضرة 8',
+                qAr: 'يتكون الأمر الفعّال للذكاء الاصطناعي (AI Prompt) من 6 عناصر أساسية، أي مما يلي ليس من ضمنها؟',
+                qEn: 'An effective AI Prompt consists of 6 core elements; which of the following is NOT one of them?',
+                options: [
+                    { ar: 'المهمة (Task) والغرض (Purpose)', en: 'Task and Purpose' },
+                    { ar: 'المادة (Material) والقيود (Limits)', en: 'Material and Limits' },
+                    { ar: 'التنسيق (Format) والمصادر (Sources)', en: 'Format and Sources' },
+                    { ar: 'كلمة المرور (Password) ورقم الحساب (Account Number)', en: 'Password and Account Number' }
+                ],
+                correct: 3,
+                expAr: 'العناصر الستة للأمر هي: Task, Purpose, Material, Limits, Format, Sources.',
+                expEn: 'The 6 prompt elements are Task, Purpose, Material, Limits, Format, and Sources.'
+            },
+
+            // Lectures 9-10 (6 Questions)
+            {
+                range: '9-10', lecture: 'المحاضرة 9',
+                qAr: 'في التصميم التجريبي، العامل الذي يقوم الباحث بتغييره أو التحكم فيه عمداً يُسمى:',
+                qEn: 'In experimental design, the factor that the researcher intentionally changes or manipulates is called the:',
+                options: [
+                    { ar: 'المتغير التابع (Dependent Variable)', en: 'Dependent Variable' },
+                    { ar: 'المتغير المستقل (Independent Variable)', en: 'Independent Variable' },
+                    { ar: 'المتغير العشوائي (Random Variable)', en: 'Random Variable' },
+                    { ar: 'العينة الضابطة (Control Sample)', en: 'Control Sample' }
+                ],
+                correct: 1,
+                expAr: 'المتغير المستقل (Independent Variable) هو ما يغيّره الباحث ("ماذا أُغيّر؟")، بينما المتغير التابع (Dependent) هو ما يُقاس.',
+                expEn: 'The Independent Variable is intentionally manipulated ("What do I change?"), while the Dependent Variable is measured.'
+            },
+            {
+                range: '9-10', lecture: 'المحاضرة 9',
+                qAr: 'ما المبدأ التجريبي الذي يضمن حصول كل مشارك على فرصة متساوية للانضمام للمجموعة التجريبية أو الضابطة لتقليل التحيز؟',
+                qEn: 'Which experimental principle ensures every participant has an equal chance of assignment to minimize bias?',
+                options: [
+                    { ar: 'العشوائية (Randomization)', en: 'Randomization' },
+                    { ar: 'التكرار (Replication)', en: 'Replication' },
+                    { ar: 'المعالجة (Manipulation)', en: 'Manipulation' },
+                    { ar: 'التزوير (Falsification)', en: 'Falsification' }
+                ],
+                correct: 0,
+                expAr: 'العشوائية (Randomization) تقلل التحيز (Minimizing Bias) بتوزيع المشاركين بفرص متساوية.',
+                expEn: 'Randomization minimizes bias by giving every participant an equal chance of group assignment.'
+            },
+            {
+                range: '9-10', lecture: 'المحاضرة 9',
+                qAr: 'أي القواعد التالية صحيحة بخصوص وضع العناوين (Captions) للجداول والأشكال في الأوراق البحثية؟',
+                qEn: 'Which rule is correct regarding the placement of captions for Tables and Figures in research papers?',
+                options: [
+                    { ar: 'عنوان الجدول يوضع أعلى الجدول (Above)، وعنوان الشكل يوضع أسفل الشكل (Below)', en: 'Table captions are placed ABOVE the table, and Figure captions are placed BELOW the figure' },
+                    { ar: 'عنوان الجدول يوضع أسفل الجدول، وعنوان الشكل يوضع أعلى الشكل', en: 'Table captions go below, and Figure captions go above' },
+                    { ar: 'كلاهما يوضع أسفل العنصر دائماً', en: 'Both are always placed below' },
+                    { ar: 'تُختصر كلمة Table إلى Tab. دائماً', en: 'The word Table is always abbreviated to Tab.' }
+                ],
+                correct: 0,
+                expAr: 'عنوان الجدول (Table) يوضع أعلى الجدول وتُكتب الكلمة كاملة، أما عنوان الشكل (Figure) فيوضع أسفل الشكل ويمكن اختصارها إلى Fig.',
+                expEn: 'Table captions go ABOVE (never abbreviated); Figure captions go BELOW (may abbreviate as Fig.).'
+            },
+            {
+                range: '9-10', lecture: 'المحاضرة 9',
+                qAr: 'أي أداة إحصائية تُوصى بها المحاضرة التاسعة لحساب حجم العينة (Sample Size) المطلوب في التجارب؟',
+                qEn: 'Which statistical software is recommended in Lecture 9 for calculating sample size?',
+                options: [
+                    { ar: 'برنامج GPower', en: 'GPower' },
+                    { ar: 'برنامج Turnitin', en: 'Turnitin' },
+                    { ar: 'برنامج EndNote', en: 'EndNote' },
+                    { ar: 'برنامج Beautiful.ai', en: 'Beautiful.ai' }
+                ],
+                correct: 0,
+                expAr: 'يُوصى ببرنامج GPower لحساب حجم العينة المناسب لتحقيق مبدأ التكرار (Replication) وموثوقية النتائج.',
+                expEn: 'GPower is recommended for calculating sample size to ensure proper Replication.'
+            },
+            {
+                range: '9-10', lecture: 'المحاضرة 10',
+                qAr: 'في مراحل النشر العلمي التسع، ما المرحلة التي تسبق تحكيم الأقران (Peer Review) مباشرة؟',
+                qEn: 'In the 9 stages of scientific publishing, which stage immediately precedes Peer Review?',
+                options: [
+                    { ar: 'الفحص التحريري (Editorial Screening)', en: 'Editorial Screening' },
+                    { ar: 'التدقيق الطباعي (Proofing)', en: 'Proofing' },
+                    { ar: 'النشر النهائي (Final Publication)', en: 'Final Publication' },
+                    { ar: 'القبول الرسمي (Acceptance)', en: 'Acceptance' }
+                ],
+                correct: 0,
+                expAr: 'بعد إرسال المخطوطة، يقوم رئيس التحرير بالفحص التحريري (Editorial Screening) أولاً قبل إرسالها إلى تحكيم الأقران (Peer Review).',
+                expEn: 'Editorial Screening by the Editor-in-Chief takes place right before Peer Review.'
+            },
+            {
+                range: '9-10', lecture: 'المحاضرة 10',
+                qAr: 'النموذج الأشمل للنشر الذي يتيح الوصول المفتوح للمقالات بالإضافة إلى البيانات الخام والأكواد البرمجية والمنهجيات وتقارير التحكيم يُسمى:',
+                qEn: 'The broader publishing model providing open access to articles, raw data, code, methods, and open peer-review reports is called:',
+                options: [
+                    { ar: 'النشر القائم على الاشتراك (Subscription-Based)', en: 'Subscription-Based Publishing' },
+                    { ar: 'نشر العلم المفتوح (Open Science)', en: 'Open Science' },
+                    { ar: 'الويب السطحي (Surface Web)', en: 'Surface Web' },
+                    { ar: 'النشر المغلق (Closed Publishing)', en: 'Closed Publishing' }
+                ],
+                correct: 1,
+                expAr: 'نشر العلم المفتوح (Open Science) أوسع من مجرد Open Access؛ إذ يشمل إتاحة البيانات والأكواد والمنهجيات وتقارير التحكيم للجميع.',
+                expEn: 'Open Science goes beyond Open Access by sharing research data, code, methodologies, and open peer-review reports.'
+            }
+        ];
+
+        // ==================== STATE VARIABLES ====================
+        let currentModuleFilter = 'all';
+        let fcIndex = 0;
+        let currentFlashcards = [...flashcardsData];
+        let isFlipped = false;
+
+        let activeQuestions = [];
+        let missedQuestions = [];
+        let qIndex = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+        let answeredCurrent = false;
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function () {
+            startCountdown();
+            renderStudyModules();
+            renderFlashcard();
+        };
+
+        // Countdown Timer to Saturday, Dec 19, 2026 at 11:15 AM
+        function startCountdown() {
+            const examDate = new Date('2026-12-19T11:15:00+02:00').getTime();
+            const el = document.getElementById('exam-countdown');
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = examDate - now;
+
+                if (diff <= 0) {
+                    el.innerHTML = `<i class="fa-solid fa-bell"></i> <span>نتمنى لك كل التوفيق في الامتحان النهائي!</span>`;
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                el.innerHTML = `<i class="fa-regular fa-clock"></i> <span>متبقي: ${days} يوم، ${hours} ساعة، ${mins} دقيقة</span>`;
+            }
+
+            update();
+            setInterval(update, 60000);
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        function switchTab(tabName) {
+            ['study', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-teal-600', 'text-white', 'shadow-lg', 'shadow-teal-900/50');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            activeBtn.classList.add('bg-teal-600', 'text-white', 'shadow-lg', 'shadow-teal-900/50');
+        }
+
+        // ==================== STUDY GUIDE RENDER & FILTER ====================
+        function renderStudyModules() {
+            const container = document.getElementById('study-modules-container');
+            const searchQuery = document.getElementById('study-search').value.trim().toLowerCase();
+            container.innerHTML = '';
+            let totalVisibleCards = 0;
+
+            studyModules.forEach(mod => {
+                if (currentModuleFilter !== 'all' && mod.id !== currentModuleFilter) return;
+
+                // Filter cards inside module by search query
+                const filteredCards = mod.cards.map(card => {
+                    const filteredItems = card.items.filter(item => {
+                        if (!searchQuery) return true;
+                        return (
+                            item.termAr.toLowerCase().includes(searchQuery) ||
+                            item.termEn.toLowerCase().includes(searchQuery) ||
+                            item.descAr.toLowerCase().includes(searchQuery) ||
+                            item.descEn.toLowerCase().includes(searchQuery) ||
+                            card.headingAr.toLowerCase().includes(searchQuery) ||
+                            card.headingEn.toLowerCase().includes(searchQuery)
+                        );
+                    });
+                    return { ...card, items: filteredItems };
+                }).filter(card => card.items.length > 0);
+
+                if (filteredCards.length === 0) return;
+                totalVisibleCards += filteredCards.length;
+
+                const modEl = document.createElement('div');
+                modEl.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden';
+
+                let cardsHtml = filteredCards.map(card => {
+                    const itemsHtml = card.items.map(item => `
+                        <div class="bg-slate-50/90 hover:bg-teal-50/40 transition rounded-xl p-4 border border-slate-200/80 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-2">
+                                <h4 class="font-extrabold text-navy-900 text-base">${item.termAr}</h4>
+                                <span class="bg-navy-900 text-teal-300 text-xs font-semibold px-2.5 py-1 rounded-lg en-term">${item.termEn}</span>
+                            </div>
+                            <p class="text-sm text-slate-800 leading-relaxed whitespace-pre-line font-medium">${item.descAr}</p>
+                            <p class="text-xs text-slate-600 bg-white p-2.5 rounded-lg border border-slate-200/80 leading-relaxed en-term w-full">${item.descEn}</p>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-100/80 px-4 py-2.5 rounded-xl border-r-4 border-teal-600">
+                                <h3 class="font-bold text-navy-900 text-sm sm:text-base">${card.headingAr}</h3>
+                                <span class="text-xs font-semibold text-teal-700 en-term">${card.headingEn}</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                modEl.innerHTML = `
+                    <div class="bg-navy-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-teal-500 text-navy-900 font-extrabold text-xs px-3 py-1 rounded-full shrink-0">${mod.badge}</span>
+                            <h2 class="text-lg font-extrabold">${mod.titleAr}</h2>
+                        </div>
+                        <span class="text-xs text-teal-300 font-medium en-term">${mod.titleEn}</span>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        ${cardsHtml}
+                    </div>
+                `;
+
+                container.appendChild(modEl);
+            });
+
+            const emptyState = document.getElementById('study-empty-state');
+            if (totalVisibleCards === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        function filterModule(modId) {
+            currentModuleFilter = modId;
+            document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-navy-900', 'text-white');
+            renderStudyModules();
+        }
+
+        function filterStudyContent() {
+            renderStudyModules();
+        }
+
+        function resetStudyFilters() {
+            document.getElementById('study-search').value = '';
+            currentModuleFilter = 'all';
+            document.querySelectorAll('.mod-filter-btn').forEach((btn, idx) => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+                if (idx === 0) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-navy-900', 'text-white');
+                }
+            });
+            renderStudyModules();
+        }
+
+        // ==================== FLASHCARDS LOGIC ====================
+        function renderFlashcard() {
+            const card = currentFlashcards[fcIndex];
+            const inner = document.getElementById('flashcard-inner');
+            isFlipped = false;
+            inner.classList.remove('rotate-y-180');
+
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${currentFlashcards.length}`;
+            document.getElementById('fc-badge').textContent = card.badge;
+            document.getElementById('fc-front-en').textContent = card.en;
+            document.getElementById('fc-front-ar').textContent = card.ar;
+            document.getElementById('fc-back-ar').textContent = card.backAr;
+            document.getElementById('fc-back-en').textContent = card.backEn;
+        }
+
+        function flipFlashcard() {
+            const inner = document.getElementById('flashcard-inner');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextFlashcard() {
+            fcIndex = (fcIndex + 1) % currentFlashcards.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            fcIndex = (fcIndex - 1 + currentFlashcards.length) % currentFlashcards.length;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = currentFlashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentFlashcards[i], currentFlashcards[j]] = [currentFlashcards[j], currentFlashcards[i]];
+            }
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        // ==================== INTERACTIVE QUIZ LOGIC ====================
+        function startQuiz(customQuestions = null) {
+            if (customQuestions) {
+                activeQuestions = [...customQuestions];
+            } else {
+                const topic = document.getElementById('quiz-topic-select').value;
+                const count = parseInt(document.getElementById('quiz-count-select').value, 10);
+
+                let pool = topic === 'all'
+                    ? [...quizBank]
+                    : quizBank.filter(q => q.range === topic);
+
+                // Shuffle pool
+                for (let i = pool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pool[i], pool[j]] = [pool[j], pool[i]];
+                }
+
+                activeQuestions = pool.slice(0, Math.min(count, pool.length));
+            }
+
+            qIndex = 0;
+            scoreCorrect = 0;
+            scoreWrong = 0;
+            missedQuestions = [];
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = activeQuestions[qIndex];
+            const total = activeQuestions.length;
+
+            document.getElementById('q-progress-badge').textContent = `سؤال ${qIndex + 1} من ${total}`;
+            document.getElementById('q-lecture-badge').textContent = q.lecture;
+            document.getElementById('q-score-correct').textContent = scoreCorrect;
+            document.getElementById('q-score-wrong').textContent = scoreWrong;
+            document.getElementById('q-progress-bar').style.width = `${((qIndex + 1) / total) * 100}%`;
+
+            document.getElementById('q-text-ar').textContent = q.qAr;
+            document.getElementById('q-text-en').textContent = q.qEn;
+
+            const expBox = document.getElementById('q-explanation');
+            expBox.classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn w-full text-right p-4 rounded-xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-semibold text-sm';
+                btn.onclick = () => selectAnswer(idx);
+                btn.innerHTML = `
+                    <span class="text-navy-900">${opt.ar}</span>
+                    <span class="text-xs text-slate-500 en-term">${opt.en}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = activeQuestions[qIndex];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const isRight = selectedIndex === q.correct;
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-teal-500', 'hover:bg-teal-50/40');
+                if (idx === q.correct) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (idx === selectedIndex && !isRight) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            if (isRight) {
+                scoreCorrect++;
+            } else {
+                scoreWrong++;
+                missedQuestions.push(q);
+            }
+
+            document.getElementById('q-score-correct').textContent = scoreCorrect;
+            document.getElementById('q-score-wrong').textContent = scoreWrong;
+
+            const expBox = document.getElementById('q-explanation');
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (isRight) {
+                expBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                expBox.innerHTML = `
+                    <div class="font-extrabold mb-1"><i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة!</div>
+                    <p>${q.expAr}</p>
+                    <p class="text-xs mt-1 opacity-80 en-term">${q.expEn}</p>
+                `;
+            } else {
+                expBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                expBox.innerHTML = `
+                    <div class="font-extrabold mb-1"><i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير صحيحة</div>
+                    <p>${q.expAr}</p>
+                    <p class="text-xs mt-1 opacity-80 en-term">${q.expEn}</p>
+                `;
+            }
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = (qIndex + 1 === activeQuestions.length) ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+        }
+
+        function nextQuestion() {
+            if (qIndex + 1 < activeQuestions.length) {
+                qIndex++;
+                renderQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const pct = Math.round((scoreCorrect / total) * 100);
+
+            document.getElementById('res-percentage').textContent = `${pct}%`;
+            document.getElementById('res-correct').textContent = scoreCorrect;
+            document.getElementById('res-wrong').textContent = scoreWrong;
+
+            const msg = document.getElementById('result-message');
+            if (pct >= 85) {
+                msg.textContent = 'أداء ممتاز! أنت مستعد تماماً للامتحان النهائي.';
+            } else if (pct >= 65) {
+                msg.textContent = 'جيد جداً! راجع الأسئلة الخاطئة لرفع درجتك إلى الامتياز.';
+            } else {
+                msg.textContent = 'تحتاج إلى مراجعة إضافية للملخص وبطاقات المراجعة السريعة.';
+            }
+
+            const retryBtn = document.getElementById('retry-missed-btn');
+            if (missedQuestions.length > 0) {
+                retryBtn.classList.remove('hidden');
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        function retryMissedQuestions() {
+            if (missedQuestions.length > 0) {
+                startQuiz(missedQuestions);
+            }
+        }
+
+        function resetQuizToSetup() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
